@@ -2,6 +2,13 @@
 
 Terraform molecule that provisions an AWS Organizations account, creates an SSO permission set, and assigns it to a principal (user or group) in the account. Enables centralized identity and access management via AWS IAM Identity Center.
 
+## Features
+
+- **Organizations account** — provisions a new member account under a parent OU/root, with configurable billing access, cross-account role name, and close-on-deletion behavior.
+- **SSO permission set** — creates an IAM Identity Center permission set with a configurable session duration and description.
+- **Account assignment** — binds the permission set to a principal (USER or GROUP) on the newly created account, wiring identity → account access in one step.
+- **null-label context** — standard `namespace`/`stage`/`name` labeling and tagging via the shared `context.tf`, plus an `enabled` flag to toggle the whole molecule off.
+
 ## Usage
 
 ```hcl
@@ -25,3 +32,22 @@ module "dev_account_access" {
 
 <!-- BEGIN_TF_DOCS -->
 <!-- END_TF_DOCS -->
+
+## Tests
+
+Unit tests use a mock AWS provider (no credentials, no real resources) and assert on
+plan-known values — the null-label id and the `enabled` flag.
+
+```bash
+terraform init -backend=false
+terraform test -test-directory=tests/unit
+```
+
+Integration tests under `tests/integration/` exercise a real `plan`/`apply` and require
+AWS credentials:
+
+```bash
+terraform test -test-directory=tests/integration
+```
+
+Or via the Makefile: `make test-unit` / `make test-integration`.
