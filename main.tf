@@ -5,7 +5,7 @@
 # -----------------------------------------------------
 
 module "account" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-organizations-account-aws.git?ref=24123d6df4849106b2fc9afa9206a8f92aeeb6d1"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-organizations-account-aws.git?ref=v1.1.0"
 
   context                    = module.this.context
   email                      = var.account_email
@@ -16,7 +16,7 @@ module "account" {
 }
 
 module "permission_set" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-ssoadmin-permission-set-aws.git?ref=4c07b6f61ac8de8ecd2c6c3223d11082f1e4fc0a"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-ssoadmin-permission-set-aws.git?ref=v1.1.0"
 
   context          = module.this.context
   instance_arn     = var.sso_instance_arn
@@ -25,7 +25,7 @@ module "permission_set" {
 }
 
 module "account_assignment" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-ssoadmin-account-assignment-aws.git?ref=2f7ecdc6cc3a91a0ea563147377b013213b5e906"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-ssoadmin-account-assignment-aws.git?ref=v1.1.0"
 
   context            = module.this.context
   instance_arn       = var.sso_instance_arn
